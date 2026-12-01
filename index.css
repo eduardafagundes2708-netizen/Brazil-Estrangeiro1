@@ -282,46 +282,129 @@ body.contraste .btn-saiba-mais:hover {
   padding: 6px 0;
 }
 
-/* BOTÕES LATERAIS */
+/* BOTÕES LATERAIS (LIBRAS, ACESSIBILIDADE E SUPORTE) */
 .btn-acessibilidade,
 .btn-suporte-lateral {
   position: fixed;
   right: 20px;
-  top: 50%;
   z-index: 9999;
-  width: 40px;
-  height: 40px;
-  background: #1351b4;
+  width: 44px;
+  height: 44px;
   color: #fff;
-  border: none;
-  border-radius: 8px;
+  border-radius: 12px;
   font-size: 20px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  box-shadow: 0 4px 12px rgba(19, 81, 180, 0.32);
-}
-
-.btn-suporte-lateral {
-  background: #0000ff;
-  border-radius: 50%;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
 }
 
 .btn-acessibilidade {
+  top: 50%;
   transform: translateY(-50%);
+  z-index: 10000;
+  background: linear-gradient(135deg, #082917, #0e7a3a);
+  border: 1.5px solid rgba(250, 204, 21, 0.55);
+  box-shadow: 0 8px 20px rgba(8, 41, 23, 0.28);
 }
 
 .btn-suporte-lateral {
-  transform: translateY(32px);
+  top: calc(50% + 56px);
+  transform: translateY(-50%);
+  background: linear-gradient(135deg, #16a34a, #0e7a3a);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 20px rgba(14, 122, 58, 0.32);
+}
+
+.btn-acessibilidade:hover,
+.btn-suporte-lateral:hover {
+  transform: translateY(-50%) scale(1.08);
+  filter: brightness(1.08);
+}
+
+.btn-acessibilidade::before,
+.btn-suporte-lateral::before {
+  position: absolute;
+  right: 54px;
+  top: 50%;
+  transform: translateY(-50%) translateX(8px);
+  background: #082917;
+  color: #fde047;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 9px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 6px 18px rgba(8, 41, 23, 0.25);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.btn-acessibilidade::before {
+  content: "Acessibilidade";
+}
+
+.btn-suporte-lateral::before {
+  content: "Suporte (WhatsApp)";
+}
+
+.btn-acessibilidade:hover::before,
+.btn-acessibilidade:focus-visible::before,
+.btn-suporte-lateral:hover::before,
+.btn-suporte-lateral:focus-visible::before {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.btn-acessibilidade:focus-visible,
+.btn-suporte-lateral:focus-visible {
+  outline: 2px solid #fde047;
+  outline-offset: 2px;
 }
 
 div[vw].enabled {
-  top: calc(50vh - 72px) !important;
+  top: calc(50vh - 80px) !important;
   right: 20px !important;
   z-index: 9999 !important;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+div[vw].enabled:hover {
+  transform: scale(1.08);
+}
+
+div[vw].enabled [vw-access-button] {
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(8, 41, 23, 0.26) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+}
+
+@media (max-width: 600px) {
+  .btn-acessibilidade,
+  .btn-suporte-lateral {
+    right: 12px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .btn-suporte-lateral {
+    top: calc(50% + 50px);
+  }
+
+  div[vw].enabled {
+    right: 12px !important;
+    top: calc(50vh - 74px) !important;
+  }
+
+  .btn-acessibilidade::before,
+  .btn-suporte-lateral::before {
+    display: none;
+  }
 }
 
 /* HERO */
@@ -1760,120 +1843,81 @@ body.contraste .card-amarelo {
   }
 }
 
-/* BOTÃO ACESSIBILIDADE GOV.BR */
-.btn-acessibilidade {
-  position: fixed;
-  right: 20px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 10000;
-  width: 40px;
-  height: 40px;
-  background: #1351b4;
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  font-size: 20px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(19, 81, 180, 0.35);
-  transition: filter 0.2s ease, box-shadow 0.2s ease;
-}
-
-.btn-acessibilidade::before {
-  content: "Acessibilidade";
-  position: absolute;
-  right: 48px;
-  top: 50%;
-  transform: translateY(-50%) translateX(8px);
-  background: #1351b4;
-  color: #fff;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 8px 14px;
-  border-radius: 8px;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  box-shadow: 0 4px 14px rgba(19, 81, 180, 0.3);
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.btn-acessibilidade:hover {
-  filter: brightness(1.1);
-}
-
-.btn-acessibilidade:hover::before,
-.btn-acessibilidade:focus-visible::before {
-  opacity: 1;
-  transform: translateY(-50%) translateX(0);
-}
-
-.btn-acessibilidade:focus-visible {
-  outline: 2px solid #fff;
-  box-shadow: 0 0 10px 4px #1351b4;
-}
-
-/* PAINEL - COMEÇA ESCONDIDO */
+/* PAINEL DE ACESSIBILIDADE - COMEÇA ESCONDIDO */
 .painel-acessibilidade {
   position: fixed;
-  right: 72px;
+  right: 76px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 10001;
   background: #fff;
-  color: #1351b4;
+  color: #0e7a3a;
   padding: 18px;
-  border-radius: 15px;
-  border: 1px solid rgba(19, 81, 180, 0.16);
-  box-shadow: 0 12px 32px rgba(19, 81, 180, 0.22);
+  border-radius: 16px;
+  border: 1.5px solid rgba(14, 122, 58, 0.2);
+  box-shadow: 0 16px 36px rgba(8, 41, 23, 0.22);
   display: none;
   flex-direction: column;
   gap: 8px;
-  width: 220px;
+  width: 226px;
 }
 
 .painel-acessibilidade b {
   text-align: center;
   margin-bottom: 4px;
-  color: #1351b4;
+  color: #082917;
+  font-size: 15px;
 }
 
 .painel-acessibilidade button {
-  padding: 11px;
-  border: 1px solid #d9e2f3;
-  background: #f4f7fc;
+  padding: 11px 12px;
+  border: 1px solid #d1fae5;
+  background: #f0fdf4;
   border-radius: 10px;
   cursor: pointer;
   font-size: 14px;
+  font-weight: 600;
   text-align: left;
-  color: #1a1a2e;
+  color: #0f2417;
   width: 100%;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 
 .painel-acessibilidade button:hover {
-  background: #e6eefc;
-  border-color: #1351b4;
+  background: #dcfce7;
+  border-color: #0e7a3a;
+  transform: translateX(-2px);
 }
 
 .painel-acessibilidade button.fechar {
-  background: #1351b4;
+  background: linear-gradient(135deg, #0e7a3a, #16a34a);
   color: #fff;
-  border-color: #1351b4;
+  border-color: transparent;
   text-align: center;
-  font-weight: 600;
+  font-weight: 700;
+  margin-top: 2px;
 }
 
 .painel-acessibilidade button.fechar:hover {
-  background: #0c3b88;
+  background: #095e2c;
+  transform: none;
 }
 
 /* QUANDO ABRE */
 .painel-acessibilidade.aberto {
   display: flex;
+  animation: painelEntrar 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes painelEntrar {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0) scale(1);
+  }
 }
 
 /* CONTRASTE */
