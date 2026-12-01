@@ -164,37 +164,136 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  // FECHAR COM ESC
+  // FECHAR COM ESC E ATALHO CTRL+U
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       fecharAcessibilidade();
       fecharSuporte();
     }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'u') {
+      e.preventDefault();
+      if (painel && btnAbrir) {
+        fecharSuporte();
+        const aberto = painel.classList.toggle('aberto');
+        btnAbrir.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+      }
+    }
   });
 
-  // AUMENTAR
-  document.getElementById('btn-aumentar').addEventListener('click', function () {
-    tamanho += 2;
-    document.body.style.fontSize = tamanho + 'px';
-  });
+  // WIDGET SUPERDIMENSIONADO
+  const btnSuper = document.getElementById('btn-a11y-super');
+  if (btnSuper && painel) {
+    btnSuper.addEventListener('click', function () {
+      const ativo = painel.classList.toggle('superdimensionado');
+      btnSuper.classList.toggle('ativo', ativo);
+      btnSuper.setAttribute('aria-checked', ativo ? 'true' : 'false');
+    });
+  }
 
-  // DIMINUIR
-  document.getElementById('btn-diminuir').addEventListener('click', function () {
-    if (tamanho > 12) tamanho -= 2;
-    document.body.style.fontSize = tamanho + 'px';
-  });
+  // TEXTO MAIOR / MENOR
+  const btnAumentar = document.getElementById('btn-aumentar');
+  const btnDiminuir = document.getElementById('btn-diminuir');
 
-  // CONTRASTE
-  document.getElementById('btn-contraste').addEventListener('click', function () {
-    document.body.classList.toggle('contraste');
-  });
+  function atualizarEstadoFonte() {
+    if (btnAumentar) btnAumentar.classList.toggle('ativo', tamanho > 16);
+    if (btnDiminuir) btnDiminuir.classList.toggle('ativo', tamanho < 16);
+  }
 
-  // RESETAR
-  document.getElementById('btn-resetar').addEventListener('click', function () {
-    tamanho = 16;
-    document.body.style.fontSize = '';
-    document.body.classList.remove('contraste');
-  });
+  if (btnAumentar) {
+    btnAumentar.addEventListener('click', function () {
+      if (tamanho < 24) tamanho += 2;
+      document.body.style.fontSize = tamanho + 'px';
+      atualizarEstadoFonte();
+    });
+  }
+
+  if (btnDiminuir) {
+    btnDiminuir.addEventListener('click', function () {
+      if (tamanho > 12) tamanho -= 2;
+      document.body.style.fontSize = tamanho + 'px';
+      atualizarEstadoFonte();
+    });
+  }
+
+  // TOGGLES SIMPLES DOS CARDS
+  function ligarToggle(idBtn, classeBody) {
+    const btn = document.getElementById(idBtn);
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      const ativo = document.body.classList.toggle(classeBody);
+      btn.classList.toggle('ativo', ativo);
+    });
+  }
+
+  ligarToggle('btn-contraste', 'contraste');
+  ligarToggle('btn-a11y-links', 'a11y-links');
+  ligarToggle('btn-a11y-espacamento', 'a11y-espacamento');
+  ligarToggle('btn-a11y-animacoes', 'a11y-sem-animacao');
+  ligarToggle('btn-a11y-imagens', 'a11y-sem-imagens');
+  ligarToggle('btn-a11y-dislexia', 'a11y-dislexia');
+  ligarToggle('btn-a11y-cursor', 'a11y-cursor-grande');
+  ligarToggle('btn-a11y-linha', 'a11y-altura-linha');
+
+  // ALINHAMENTO DE TEXTO (CICLO: NORMAL -> ESQUERDA -> CENTRO -> NORMAL)
+  let modoAlinhamento = 0;
+  const btnAlinhamento = document.getElementById('btn-a11y-alinhamento');
+  if (btnAlinhamento) {
+    btnAlinhamento.addEventListener('click', function () {
+      modoAlinhamento = (modoAlinhamento + 1) % 3;
+      document.body.classList.remove('a11y-alinhar-esq', 'a11y-alinhar-centro');
+      if (modoAlinhamento === 1) document.body.classList.add('a11y-alinhar-esq');
+      if (modoAlinhamento === 2) document.body.classList.add('a11y-alinhar-centro');
+      btnAlinhamento.classList.toggle('ativo', modoAlinhamento !== 0);
+    });
+  }
+
+  // SATURAÇÃO (CICLO: NORMAL -> BAIXA -> P&B -> NORMAL)
+  let modoSaturacao = 0;
+  const btnSaturacao = document.getElementById('btn-a11y-saturacao');
+  if (btnSaturacao) {
+    btnSaturacao.addEventListener('click', function () {
+      modoSaturacao = (modoSaturacao + 1) % 3;
+      document.body.classList.remove('a11y-sat-baixa', 'a11y-sat-pb');
+      if (modoSaturacao === 1) document.body.classList.add('a11y-sat-baixa');
+      if (modoSaturacao === 2) document.body.classList.add('a11y-sat-pb');
+      btnSaturacao.classList.toggle('ativo', modoSaturacao !== 0);
+    });
+  }
+
+  // RESETAR TUDO
+  const btnResetar = document.getElementById('btn-resetar');
+  if (btnResetar) {
+    btnResetar.addEventListener('click', function () {
+      tamanho = 16;
+      modoAlinhamento = 0;
+      modoSaturacao = 0;
+      document.body.style.fontSize = '';
+      document.body.classList.remove(
+        'contraste',
+        'a11y-links',
+        'a11y-espacamento',
+        'a11y-sem-animacao',
+        'a11y-sem-imagens',
+        'a11y-dislexia',
+        'a11y-cursor-grande',
+        'a11y-altura-linha',
+        'a11y-alinhar-esq',
+        'a11y-alinhar-centro',
+        'a11y-sat-baixa',
+        'a11y-sat-pb'
+      );
+      if (painel) {
+        painel.querySelectorAll('.a11y-card.ativo').forEach(function (c) {
+          c.classList.remove('ativo');
+        });
+        painel.classList.remove('superdimensionado');
+      }
+      if (btnSuper) {
+        btnSuper.classList.remove('ativo');
+        btnSuper.setAttribute('aria-checked', 'false');
+      }
+    });
+  }
 });
 
 // RODA DE FEEDBACK
