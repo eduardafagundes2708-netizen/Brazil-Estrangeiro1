@@ -761,8 +761,9 @@ div[vw].enabled [vw-access-button] {
 
 .video-moldura video {
   width: 100%;
-  max-height: 360px;
+  max-height: 440px;
   object-fit: cover;
+  object-position: center 18%;
   display: block;
 }
 
