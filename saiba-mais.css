@@ -1,5 +1,5 @@
 * { margin:0; padding:0; box-sizing:border-box; font-family: 'Inter', Arial, sans-serif; }
-body { background:#070720; color:#fff; }
+body { background:#051d10; color:#fff; }
 h1 { font-family: 'Plus Jakarta Sans', 'Inter', Arial, sans-serif; }
 
 /* HEADER */
@@ -8,7 +8,7 @@ h1 { font-family: 'Plus Jakarta Sans', 'Inter', Arial, sans-serif; }
   top: 0;
   z-index: 999;
   background: #fff;
-  color: #1a1a2e;
+  color: #0f2417;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -25,7 +25,7 @@ h1 { font-family: 'Plus Jakarta Sans', 'Inter', Arial, sans-serif; }
   left: 0;
   min-width: 170px;
   background: #fff;
-  color: #1a1a2e;
+  color: #0f2417;
   border-radius: 12px;
   padding: 8px 0;
   box-shadow: 0 10px 25px rgba(0,0,0,0.12);
@@ -34,12 +34,12 @@ h1 { font-family: 'Plus Jakarta Sans', 'Inter', Arial, sans-serif; }
   z-index: 1000;
 }
 .nav-submenu a { padding: 10px 16px; font-size: 14px; white-space: nowrap; }
-.nav-submenu a:hover { background: #fff1f1; color: #ff5a5a; }
+.nav-submenu a:hover { background: #ecfdf5; color: #0e7a3a; }
 .nav-dropdown:hover .nav-submenu,
 .nav-dropdown:focus-within .nav-submenu { display: flex; }
 .header-acoes { display: flex; gap: 10px; align-items: center; }
 .btn-cta {
-  background: #ff5a5a;
+  background: #0e7a3a;
   color: #fff !important;
   border: none;
   padding: 11px 22px;
@@ -51,9 +51,9 @@ h1 { font-family: 'Plus Jakarta Sans', 'Inter', Arial, sans-serif; }
   display: inline-block;
   text-align: center;
 }
-.btn-cta:hover { background: #e04444; }
-.btn-menu { display: none; font-size: 24px; background: none; border: none; cursor: pointer; color: #1a1a2e; }
-.menu-mobile { display: none; flex-direction: column; gap: 15px; padding: 20px; background: #fff; color: #1a1a2e; }
+.btn-cta:hover { background: #095e2c; }
+.btn-menu { display: none; font-size: 24px; background: none; border: none; cursor: pointer; color: #0f2417; }
+.menu-mobile { display: none; flex-direction: column; gap: 15px; padding: 20px; background: #fff; color: #0f2417; }
 .menu-mobile a { text-decoration: none; color: inherit; font-weight: 600; }
 
 @media (max-width: 900px) {
@@ -109,7 +109,7 @@ h1 { font-family: 'Plus Jakarta Sans', 'Inter', Arial, sans-serif; }
   font-size: 42px;
   line-height: 1.15;
   margin-bottom: 26px;
-  background: linear-gradient(135deg, #fff 35%, #fffa7a 100%);
+  background: linear-gradient(135deg, #fff 35%, #fde047 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -118,7 +118,7 @@ h1 { font-family: 'Plus Jakarta Sans', 'Inter', Arial, sans-serif; }
   font-size: 16.5px;
   line-height: 1.78;
   margin-bottom: 16px;
-  color: #f0f0f8;
+  color: #ecfdf5;
   text-align: left;
 }
 
@@ -142,7 +142,7 @@ h1 { font-family: 'Plus Jakarta Sans', 'Inter', Arial, sans-serif; }
 }
 .botao-escuro:hover {
   background: #fff;
-  color: #0a0a2e;
+  color: #082917;
   transform: translateY(-2px);
   box-shadow: 0 10px 24px rgba(255, 255, 255, 0.22);
 }
