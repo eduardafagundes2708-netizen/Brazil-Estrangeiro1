@@ -357,6 +357,11 @@
           <source src="video-em-movimento.mp4" type="video/mp4">
           Seu navegador não suporta a reprodução de vídeos.
         </video>
+        <div class="video-volume-bar" aria-label="Controle de volume do vídeo">
+          <button id="btn-video-mudo" type="button" class="video-volume-btn" aria-label="Silenciar ou ativar som">🔊</button>
+          <input id="video-volume-range" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume do vídeo">
+          <span id="video-volume-valor" class="video-volume-valor">100%</span>
+        </div>
       </div>
     </div>
   </section>

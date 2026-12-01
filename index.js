@@ -810,18 +810,45 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // GARANTE ÁUDIO ATIVO NO VÍDEO EM DESTAQUE
+  // GARANTE ÁUDIO ATIVO E CONTROLE DE VOLUME NO VÍDEO EM DESTAQUE
   const videoDestaque = document.getElementById('video-destaque');
+  const btnVideoMudo = document.getElementById('btn-video-mudo');
+  const rangeVolume = document.getElementById('video-volume-range');
+  const valorVolume = document.getElementById('video-volume-valor');
+
   if (videoDestaque) {
     videoDestaque.muted = false;
     videoDestaque.volume = 1;
-    videoDestaque.addEventListener('play', function () {
-      if (videoDestaque.muted) {
-        videoDestaque.muted = false;
-      }
-      if (videoDestaque.volume === 0) {
-        videoDestaque.volume = 1;
-      }
-    });
+
+    function atualizarUIVolume() {
+      const vol = videoDestaque.muted ? 0 : videoDestaque.volume;
+      if (rangeVolume) rangeVolume.value = vol;
+      if (valorVolume) valorVolume.textContent = Math.round(vol * 100) + '%';
+      if (btnVideoMudo) btnVideoMudo.textContent = vol === 0 ? '🔇' : '🔊';
+    }
+
+    if (rangeVolume) {
+      rangeVolume.addEventListener('input', function () {
+        const val = parseFloat(rangeVolume.value);
+        videoDestaque.volume = val;
+        videoDestaque.muted = val === 0;
+        atualizarUIVolume();
+      });
+    }
+
+    if (btnVideoMudo) {
+      btnVideoMudo.addEventListener('click', function () {
+        if (videoDestaque.muted || videoDestaque.volume === 0) {
+          videoDestaque.muted = false;
+          if (videoDestaque.volume === 0) videoDestaque.volume = 1;
+        } else {
+          videoDestaque.muted = true;
+        }
+        atualizarUIVolume();
+      });
+    }
+
+    videoDestaque.addEventListener('volumechange', atualizarUIVolume);
+    atualizarUIVolume();
   }
 });
