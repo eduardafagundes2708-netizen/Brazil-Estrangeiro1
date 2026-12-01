@@ -384,16 +384,25 @@ div[vw].enabled {
 .hero-prova {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   margin-top: 8px;
   padding: 8px 16px;
   border-radius: 999px;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.72);
   border: 1px solid rgba(14, 122, 58, 0.22);
   box-shadow: 0 4px 14px rgba(8, 41, 23, 0.05);
   font-size: 13.5px;
   font-weight: 600;
-  color: #444;
+  color: #0f2417;
+}
+
+.hero-prova-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.22);
+  flex-shrink: 0;
 }
 
 .hero-img {
@@ -418,26 +427,58 @@ div[vw].enabled {
 
 .card-flutuante {
   position: absolute;
-  left: -20px;
-  bottom: 40px;
-  background: #fff;
-  padding: 15px 20px;
-  border-radius: 15px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  left: -16px;
+  bottom: 28px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  padding: 12px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(14, 122, 58, 0.14);
+  box-shadow: 0 12px 30px rgba(8, 41, 23, 0.16);
   display: flex;
-  gap: 10px;
+  gap: 12px;
   align-items: center;
+  text-align: left;
+}
+
+.card-flutuante-icone {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #dcfce7;
+  color: #0e7a3a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.card-flutuante b {
+  display: block;
+  font-size: 14px;
+  color: #0f2417;
+  line-height: 1.2;
+}
+
+.card-flutuante small {
+  display: block;
+  font-size: 12px;
+  color: #4b5563;
 }
 
 .card-flutuante2 {
   position: absolute;
-  right: 10px;
-  top: 20px;
-  background: #111;
-  color: #fff;
-  padding: 10px 16px;
+  right: 14px;
+  top: 16px;
+  background: rgba(5, 29, 16, 0.86);
+  backdrop-filter: blur(8px);
+  color: #fde047;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  padding: 8px 14px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
 }
 
@@ -487,12 +528,61 @@ div[vw].enabled {
 }
 
 .card-amarelo {
+  display: block;
   background: #fde047;
   padding: 28px 22px;
-  border-radius: 14px;
+  border-radius: 18px;
   min-height: 220px;
   color: #0f2417;
   box-shadow: 0 10px 24px rgba(5, 29, 16, 0.14);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, background-color 0.25s ease;
+}
+
+.card-amarelo:hover {
+  transform: translateY(-6px);
+  background: #fef08a;
+  box-shadow: 0 18px 34px rgba(5, 29, 16, 0.22);
+}
+
+/* FILTROS DA GALERIA */
+.galeria-filtros {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 36px 20px 8px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.filtro-btn {
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(14, 122, 58, 0.25);
+  background: #fff;
+  color: #0f2417;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.filtro-btn:hover {
+  border-color: #0e7a3a;
+  background: #ecfdf5;
+  color: #0e7a3a;
+  transform: translateY(-1px);
+}
+
+.filtro-btn.ativo {
+  background: linear-gradient(135deg, #0e7a3a, #16a34a);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 8px 18px rgba(14, 122, 58, 0.26);
+}
+
+.secao-oculta {
+  display: none;
 }
 
 .card-amarelo .icone {
@@ -1080,7 +1170,39 @@ body.contraste .card-feedback span {
   position: relative;
   color: #dcfce7;
   font-size: 16px;
-  margin: 10px 0 28px;
+  margin: 10px 0 22px;
+}
+
+.cta-chips {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.cta-chip {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.cta-chip:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+}
+
+.cta-chip.ativo {
+  background: #fde047;
+  color: #051d10;
+  border-color: #fde047;
 }
 
 .cta-final form {
@@ -1345,6 +1467,12 @@ body.contraste .card-amarelo {
 
   .hero-img img {
     height: 300px;
+  }
+
+  .card-flutuante {
+    left: 10px;
+    bottom: 12px;
+    padding: 10px 14px;
   }
 }
 

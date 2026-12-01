@@ -66,6 +66,8 @@
       <img src="./logooficial.png" alt="Brazil Estrangeiro">
     </a>
     <nav class="nav">
+      <a href="#inicio">Início</a>
+      <a href="#o-que-fazemos">O que fazemos</a>
       <div class="nav-dropdown">
         <a href="#danca">Galeria ▾</a>
         <div class="nav-submenu">
@@ -74,6 +76,7 @@
           <a href="#oficinas">Oficinas</a>
         </div>
       </div>
+      <a href="#feedback">Feedbacks</a>
       <a href="#contato">Contato</a>
     </nav>
     <div class="header-acoes">
@@ -84,8 +87,13 @@
   </header>
 
   <div id="menu-mobile" class="menu-mobile">
-    <a href="#inicio">Início</a><a href="#danca">Dança</a><a href="#acao-social">Ação Social</a><a
-      href="#oficinas">Oficinas</a><a href="#contato">Contato</a>
+    <a href="#inicio">Início</a>
+    <a href="#o-que-fazemos">O que fazemos</a>
+    <a href="#danca">Dança</a>
+    <a href="#acao-social">Ação Social</a>
+    <a href="#oficinas">Oficinas</a>
+    <a href="#feedback">Feedbacks</a>
+    <a href="#contato">Contato</a>
     <button class="btn-cta" onclick="irContato()">Quero participar</button>
   </div>
 
@@ -123,18 +131,27 @@
   <!-- HERO - FOTO DA DANÇA -->
   <section class="hero" id="inicio">
     <div class="hero-texto">
+      <span class="badge">PATRIMÔNIO CULTURAL IMATERIAL DE VIAMÃO</span>
       <h1>Arte que movimenta<br>a <span>comunidade.</span></h1>
-      <p>Movimento, cultura e acolhimento. Conheça as áreas que fazem parte do nosso trabalho e venha dançar com a
+      <p>Movimento, cultura negra e acolhimento. Conheça as áreas que fazem parte do nosso trabalho e venha dançar com a
         gente.</p>
       <div class="hero-botoes">
         <a href="#contato" class="btn-cta">Quero participar</a>
         <a href="saiba-mais.html" class="btn-saiba-mais">Saiba Mais</a>
       </div>
-      <div class="hero-prova">• &nbsp; Todos são
+      <div class="hero-prova"><span class="hero-prova-dot" aria-hidden="true"></span> Projeto comunitário • Todos são
         bem-vindos</div>
     </div>
     <div class="hero-img">
-      <img src="./logoo.jpeg" alt="Dança">
+      <img src="./logoo.jpeg" alt="Dança Brazil Estrangeiro">
+      <div class="card-flutuante2">Lei nº 5.645/2026 • Viamão/RS</div>
+      <div class="card-flutuante">
+        <span class="card-flutuante-icone">✦</span>
+        <div>
+          <b>Cultura &amp; Acolhimento</b>
+          <small>Dança, oficinas e ação social</small>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -144,11 +161,50 @@
   <section class="numeros">
     <div><b data-count="12">0</b><span>participantes</span></div>
     <div><b data-count="+1000">0</b><span>áreas de atuação</span></div>
-    <div><b data-count="+1000">0</b><span> apresentações</span></div>
-    <div><b data-count="1">0</b><span> ação comunitária</span></div>
+    <div><b data-count="+1000">0</b><span>apresentações</span></div>
+    <div><b data-count="1">0</b><span>ação comunitária</span></div>
+  </section>
+
+  <!-- O QUE FAZEMOS -->
+  <section id="o-que-fazemos" class="o-que-fazemos">
+    <div class="o-que-fazemos-topo">
+      <div>
+        <span class="label">NOSSOS PILARES</span>
+        <h2>O que fazemos na comunidade</h2>
+        <p class="sub">Arte, ancestralidade e solidariedade caminhando juntas todos os dias.</p>
+      </div>
+    </div>
+    <div class="grid-fazemos">
+      <a href="#danca" class="card-amarelo">
+        <div class="icone">✦</div>
+        <h3>Dança &amp; Espetáculos</h3>
+        <p>Coreografias, apresentações em escolas, festivais e palcos levando a força da cultura negra.</p>
+      </a>
+      <a href="#acao-social" class="card-amarelo">
+        <div class="icone">♡</div>
+        <h3>Cozinha Solidária</h3>
+        <p>Acolhimento, alimentação e afeto para famílias da comunidade através da Cozinha Solidária Ancestral.</p>
+      </a>
+      <a href="#oficinas" class="card-amarelo">
+        <div class="icone">⚒</div>
+        <h3>Oficinas &amp; Percussão</h3>
+        <p>Aulas abertas para crianças, jovens e adultos desenvolverem ritmo, autoestima e expressão.</p>
+      </a>
+      <a href="saiba-mais.html" class="card-amarelo">
+        <div class="icone">★</div>
+        <h3>Nossa História</h3>
+        <p>Reconhecido pela Lei nº 5.645/2026 como Patrimônio Cultural Imaterial de Viamão. Conheça mais →</p>
+      </a>
+    </div>
   </section>
 
   <section>
+    <div class="galeria-filtros" role="tablist" aria-label="Filtrar galeria por categoria">
+      <button type="button" class="filtro-btn ativo" data-filtro="todos">Tudo</button>
+      <button type="button" class="filtro-btn" data-filtro="danca">✦ Dança</button>
+      <button type="button" class="filtro-btn" data-filtro="acao-social">♡ Ação Social</button>
+      <button type="button" class="filtro-btn" data-filtro="oficinas">⚒ Oficinas</button>
+    </div>
     <div class="cards-mini">
       <!-- SEÇÃO DANÇA -->
       <section id="danca" class="secao-danca">
@@ -188,8 +244,8 @@
           </figure>
 
           <figure class="foto">
-            <img src="./nick.maquine.jpeg" alt="Apresentação em maquiné 2025">
-            <figcaption>Apresentação em maquiné 2025</figcaption>
+            <img src="./nick.maquine.jpeg" alt="Apresentação em Maquiné 2025">
+            <figcaption>Apresentação em Maquiné 2025</figcaption>
           </figure>
         </div>
       </section>
@@ -208,8 +264,8 @@
         <div class="acao-grid">
 
           <figure class="foto">
-            <img src="cidade.jpeg" alt="Batalha de slam">
-            <figcaption>Batalha de slam</figcaption>
+            <img src="cidade.jpeg" alt="Batalha de Slam">
+            <figcaption>Batalha de Slam</figcaption>
           </figure>
 
           <figure class="foto">
@@ -304,8 +360,8 @@
 
           <!-- CARD 1 -->
           <div class="card-feedback">
-            <h3>bailarina</h3>
-            <b>Maria eduarda</b>
+            <h3>Bailarina</h3>
+            <b>Maria Eduarda</b>
             <p>"Aqui eu encontrei minha comunidade. Dançar mudou minha vida e me fez sentir parte de algo maior."</p>
           </div>
 
@@ -360,11 +416,17 @@
   <!-- CTA FINAL -->
   <section id="contato" class="cta-final">
     <h2>Quer fazer parte?</h2>
-    <p>Preencha e a gente fala com você para participar das atividades.</p>
+    <p>Escolha um assunto ou escreva sua mensagem que a gente fala com você no WhatsApp.</p>
+    <div class="cta-chips" role="group" aria-label="Opções rápidas de interesse">
+      <button type="button" class="cta-chip" data-msg="Quero participar das aulas de dança">✦ Dança</button>
+      <button type="button" class="cta-chip" data-msg="Quero participar das oficinas e percussão">⚒ Oficinas</button>
+      <button type="button" class="cta-chip" data-msg="Quero apoiar ou participar da Cozinha Solidária">♡ Cozinha Solidária</button>
+      <button type="button" class="cta-chip" data-msg="Quero ser voluntário(a) no projeto">★ Voluntariado</button>
+    </div>
     <form onsubmit="enviarLead(event)">
       <input type="text" id="nome" placeholder="Seu nome" required>
       <input type="text" id="msg" placeholder="Quero participar de..." required>
-      <button type="submit" class="btn-cta grande">Quero participar</button>
+      <button type="submit" class="btn-cta grande">Enviar no WhatsApp</button>
     </form>
     <small>Projeto comunitário • Aberto para todos • Vem dançar com a gente</small>
   </section>
@@ -399,7 +461,7 @@
         <div class="footer-links">
           <a href="https://wa.me/5551994949041?text=Olá! Preciso de suporte" target="_blank">WhatsApp</a>
           <a href="https://linktr.ee/RITHCON?utm_source=linktree_profile_share&ltsid=f8ca9216-c7c3-44f1-a1f5-3593070ce14d"
-            target="_blank" rel="noopener noreferrer">LINKTREE da equipe RITHCON</a>
+            target="_blank" rel="noopener noreferrer">Linktree da equipe RITHCON</a>
         </div>
       </div>
     </div>

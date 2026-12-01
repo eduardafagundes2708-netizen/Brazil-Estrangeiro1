@@ -546,3 +546,46 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 });
+
+// FILTROS DA GALERIA E CHIPS DO FORMULÁRIO
+document.addEventListener('DOMContentLoaded', function () {
+  const filtros = document.querySelectorAll('.filtro-btn');
+  const secoes = {
+    'danca': document.getElementById('danca'),
+    'acao-social': document.getElementById('acao-social'),
+    'oficinas': document.getElementById('oficinas')
+  };
+
+  filtros.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const alvo = btn.dataset.filtro;
+      filtros.forEach(function (b) { b.classList.toggle('ativo', b === btn); });
+
+      Object.keys(secoes).forEach(function (chave) {
+        const sec = secoes[chave];
+        if (!sec) return;
+        const mostrar = alvo === 'todos' || alvo === chave;
+        sec.classList.toggle('secao-oculta', !mostrar);
+      });
+    });
+  });
+
+  const chips = document.querySelectorAll('.cta-chip');
+  const inputNome = document.getElementById('nome');
+  const inputMsg = document.getElementById('msg');
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.classList.remove('ativo'); });
+      chip.classList.add('ativo');
+      if (inputMsg) {
+        inputMsg.value = chip.dataset.msg || '';
+      }
+      if (inputNome && !inputNome.value.trim()) {
+        inputNome.focus();
+      } else if (inputMsg) {
+        inputMsg.focus();
+      }
+    });
+  });
+});
