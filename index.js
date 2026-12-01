@@ -588,4 +588,55 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
   });
+
+  // ACCORDION FAQ
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(function (item) {
+    const btn = item.querySelector('.faq-pergunta');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      const estavaAberto = item.classList.contains('aberto');
+      faqItems.forEach(function (outro) {
+        outro.classList.remove('aberto');
+        const outroBtn = outro.querySelector('.faq-pergunta');
+        if (outroBtn) outroBtn.setAttribute('aria-expanded', 'false');
+      });
+      if (!estavaAberto) {
+        item.classList.add('aberto');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // SCROLLSPY NO MENU
+  const navLinks = document.querySelectorAll('.nav > a[href^="#"], .nav-dropdown > a[href^="#"]');
+  const mapaSecoes = [
+    { id: 'inicio', href: '#inicio' },
+    { id: 'o-que-fazemos', href: '#o-que-fazemos' },
+    { id: 'danca', href: '#danca' },
+    { id: 'acao-social', href: '#danca' },
+    { id: 'oficinas', href: '#danca' },
+    { id: 'feedback', href: '#feedback' },
+    { id: 'duvidas', href: '#duvidas' },
+    { id: 'contato', href: '#contato' }
+  ];
+
+  function atualizarMenuAtivo() {
+    const pos = window.scrollY + 140;
+    let hrefAtivo = '#inicio';
+
+    mapaSecoes.forEach(function (item) {
+      const el = document.getElementById(item.id);
+      if (el && !el.classList.contains('secao-oculta') && el.offsetTop <= pos) {
+        hrefAtivo = item.href;
+      }
+    });
+
+    navLinks.forEach(function (link) {
+      link.classList.toggle('ativo', link.getAttribute('href') === hrefAtivo);
+    });
+  }
+
+  window.addEventListener('scroll', atualizarMenuAtivo, { passive: true });
+  atualizarMenuAtivo();
 });
