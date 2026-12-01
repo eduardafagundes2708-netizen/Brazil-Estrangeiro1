@@ -793,4 +793,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
   window.addEventListener('scroll', atualizarMenuAtivo, { passive: true });
   atualizarMenuAtivo();
+
+  // BARRA EMBAIXO DA GALERIA APARECE APENAS AO CLICAR
+  const linkGaleria = document.querySelector('.nav-dropdown > a');
+  if (linkGaleria) {
+    document.querySelectorAll('.nav-dropdown a').forEach(function (el) {
+      el.addEventListener('click', function () {
+        linkGaleria.classList.add('clicado');
+      });
+    });
+
+    document.querySelectorAll('.nav > a').forEach(function (el) {
+      el.addEventListener('click', function () {
+        linkGaleria.classList.remove('clicado');
+      });
+    });
+  }
 });

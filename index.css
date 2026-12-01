@@ -131,14 +131,14 @@ a {
 .nav>a:hover,
 .nav-dropdown:hover>a,
 .nav>a.ativo,
-.nav-dropdown>a.ativo {
+.nav-dropdown>a.ativo,
+.nav-dropdown>a.clicado {
   color: #0e7a3a;
 }
 
 .nav>a:hover::after,
-.nav-dropdown:hover>a::after,
 .nav>a.ativo::after,
-.nav-dropdown>a.ativo::after {
+.nav-dropdown>a.clicado::after {
   width: 100%;
 }
 
