@@ -585,6 +585,112 @@ div[vw].enabled {
   display: none;
 }
 
+.secao-danca:not(.secao-oculta),
+.secao-acao:not(.secao-oculta),
+.secao-oficinas:not(.secao-oculta) {
+  animation: secaoEntrar 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes secaoEntrar {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* VÍDEO EM DESTAQUE */
+.secao-video {
+  padding: 56px 5% 12px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.video-card {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 36px;
+  align-items: center;
+  background: linear-gradient(135deg, #f0fdf4 0%, #fefce8 100%);
+  border: 1px solid rgba(14, 122, 58, 0.16);
+  border-radius: 28px;
+  padding: 36px;
+  box-shadow: 0 20px 44px rgba(8, 41, 23, 0.1);
+}
+
+.video-tag {
+  display: inline-block;
+  background: #dcfce7;
+  color: #0e7a3a;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  margin-bottom: 14px;
+}
+
+.video-texto h2 {
+  font-size: 32px;
+  line-height: 1.15;
+  color: #0f2417;
+  margin-bottom: 14px;
+}
+
+.video-texto p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #374151;
+  margin-bottom: 24px;
+}
+
+.video-acoes {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.video-moldura {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #051d10;
+  border: 3px solid #fde047;
+  box-shadow: 0 18px 36px rgba(5, 29, 16, 0.22);
+}
+
+.video-moldura video {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  display: block;
+}
+
+body.contraste .video-card {
+  background: #141414;
+  border-color: #fff;
+}
+
+body.contraste .video-texto h2,
+body.contraste .video-texto p {
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .video-card {
+    grid-template-columns: 1fr;
+    padding: 24px;
+    gap: 24px;
+  }
+
+  .video-texto h2 {
+    font-size: 26px;
+  }
+}
+
 .card-amarelo .icone {
   font-size: 26px;
   margin-bottom: 18px;
@@ -828,6 +934,23 @@ div[vw].enabled {
   letter-spacing: 1px;
   color: #0e7a3a;
   margin: 0 0 6px 0;
+}
+
+.feedback-avatar {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0e7a3a, #16a34a);
+  color: #fde047;
+  font-family: 'Plus Jakarta Sans', 'Inter', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(14, 122, 58, 0.25);
+  border: 2px solid #fff;
 }
 
 .card-feedback b {
