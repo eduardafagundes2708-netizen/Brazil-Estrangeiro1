@@ -129,10 +129,7 @@ a {
 }
 
 .nav>a:hover,
-.nav-dropdown:hover>a,
-.nav>a.ativo,
-.nav-dropdown>a.ativo,
-.nav-dropdown>a.clicado {
+.nav>a.ativo {
   color: #0e7a3a;
 }
 
