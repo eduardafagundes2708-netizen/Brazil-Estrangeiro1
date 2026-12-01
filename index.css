@@ -2193,11 +2193,17 @@ body.a11y-alinhar-centro h3 {
   text-align: center !important;
 }
 
-body.a11y-sat-baixa {
-  filter: saturate(0.45);
+body.a11y-sat-baixa header,
+body.a11y-sat-baixa section,
+body.a11y-sat-baixa footer,
+body.a11y-sat-baixa .fundo-elementos {
+  filter: saturate(0.4);
 }
 
-body.a11y-sat-pb {
+body.a11y-sat-pb header,
+body.a11y-sat-pb section,
+body.a11y-sat-pb footer,
+body.a11y-sat-pb .fundo-elementos {
   filter: grayscale(1);
 }
 

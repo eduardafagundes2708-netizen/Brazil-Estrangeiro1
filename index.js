@@ -250,6 +250,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // SATURAÇÃO (CICLO: NORMAL -> BAIXA -> P&B -> NORMAL)
   let modoSaturacao = 0;
   const btnSaturacao = document.getElementById('btn-a11y-saturacao');
+  const labelSaturacao = btnSaturacao ? btnSaturacao.querySelector('span:last-child') : null;
   if (btnSaturacao) {
     btnSaturacao.addEventListener('click', function () {
       modoSaturacao = (modoSaturacao + 1) % 3;
@@ -257,6 +258,9 @@ document.addEventListener('DOMContentLoaded', function () {
       if (modoSaturacao === 1) document.body.classList.add('a11y-sat-baixa');
       if (modoSaturacao === 2) document.body.classList.add('a11y-sat-pb');
       btnSaturacao.classList.toggle('ativo', modoSaturacao !== 0);
+      if (labelSaturacao) {
+        labelSaturacao.textContent = modoSaturacao === 1 ? 'Saturação: Baixa' : modoSaturacao === 2 ? 'Saturação: P&B' : 'Saturação';
+      }
     });
   }
 
@@ -287,6 +291,9 @@ document.addEventListener('DOMContentLoaded', function () {
           c.classList.remove('ativo');
         });
         painel.classList.remove('superdimensionado');
+      }
+      if (labelSaturacao) {
+        labelSaturacao.textContent = 'Saturação';
       }
       if (btnSuper) {
         btnSuper.classList.remove('ativo');
