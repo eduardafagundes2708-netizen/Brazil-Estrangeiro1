@@ -809,4 +809,19 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   }
+
+  // GARANTE ÁUDIO ATIVO NO VÍDEO EM DESTAQUE
+  const videoDestaque = document.getElementById('video-destaque');
+  if (videoDestaque) {
+    videoDestaque.muted = false;
+    videoDestaque.volume = 1;
+    videoDestaque.addEventListener('play', function () {
+      if (videoDestaque.muted) {
+        videoDestaque.muted = false;
+      }
+      if (videoDestaque.volume === 0) {
+        videoDestaque.volume = 1;
+      }
+    });
+  }
 });
