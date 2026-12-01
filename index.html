@@ -104,19 +104,30 @@
   </div>
 
   <!-- BOTÃO SUPORTE -->
-  <a href="https://wa.me/5551994949041?text=Olá! Preciso de suporte" target="_blank" rel="noopener noreferrer"
-    class="btn-suporte-lateral" title="Suporte (WhatsApp)" aria-label="Suporte pelo WhatsApp">
+  <button id="btn-suporte" type="button" class="btn-suporte-lateral" title="Suporte"
+    aria-label="Abrir opções de suporte" aria-expanded="false" aria-controls="painel-suporte">
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
       <path
         d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
     </svg>
-  </a>
+  </button>
+
+  <!-- PAINEL SUPORTE -->
+  <div id="painel-suporte" class="painel-suporte" role="dialog" aria-label="Opções de suporte">
+    <b>Suporte</b>
+    <a href="https://wa.me/5551994949041?text=Olá! Preciso de suporte" target="_blank"
+      rel="noopener noreferrer">💬 WhatsApp</a>
+    <a href="https://linktr.ee/RITHCON?utm_source=linktree_profile_share&ltsid=f8ca9216-c7c3-44f1-a1f5-3593070ce14d"
+      target="_blank" rel="noopener noreferrer">🔗 Linktree (RITHCON)</a>
+    <button id="btn-fechar-suporte" type="button" class="fechar">Fechar ✕</button>
+  </div>
 
 
   <!-- BOTÃO ACESSIBILIDADE -->
-  <button id="btn-acessibilidade" class="btn-acessibilidade" aria-label="Opções de acessibilidade" title="Acessibilidade">
+  <button id="btn-acessibilidade" type="button" class="btn-acessibilidade" aria-label="Opções de acessibilidade"
+    aria-expanded="false" aria-controls="painel-acessibilidade" title="Acessibilidade">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
       <path
         d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1zM6.6 9.1c-.45.1-.74.54-.64.99.1.45.54.74.99.64l3.65-.78v3.15l-1.55 4.45c-.15.44.08.92.52 1.07.44.15.92-.08 1.07-.52L12 14.3l1.36 3.8c.15.44.63.67 1.07.52.44-.15.67-.63.52-1.07L13.4 13.1V9.95l3.65.78c.45.1.89-.19.99-.64.1-.45-.19-.89-.64-.99l-4.2-.88a5.8 5.8 0 0 0-2.4 0l-4.2.88z" />
@@ -589,7 +600,7 @@
         const access = window.VLibrasWidget?.access ||
           document.getElementById('vlibras-access-wrapper')?.shadowRoot?.getElementById('vlibras-access');
         if (!access) return false;
-        access.style.top = 'calc(50vh - 80px)';
+        access.style.top = 'calc(50vh - 86px)';
         access.style.right = window.innerWidth <= 600 ? '12px' : '20px';
         access.style.zIndex = '9999';
         access.style.borderRadius = '12px';

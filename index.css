@@ -302,8 +302,7 @@ body.contraste .btn-saiba-mais:hover {
 }
 
 .btn-acessibilidade {
-  top: 50%;
-  transform: translateY(-50%);
+  top: calc(50vh - 22px);
   z-index: 10000;
   background: linear-gradient(135deg, #082917, #0e7a3a);
   border: 1.5px solid rgba(250, 204, 21, 0.55);
@@ -311,8 +310,7 @@ body.contraste .btn-saiba-mais:hover {
 }
 
 .btn-suporte-lateral {
-  top: calc(50% + 56px);
-  transform: translateY(-50%);
+  top: calc(50vh + 38px);
   background: linear-gradient(135deg, #16a34a, #0e7a3a);
   border: 1.5px solid rgba(255, 255, 255, 0.3);
   box-shadow: 0 8px 20px rgba(14, 122, 58, 0.32);
@@ -320,7 +318,7 @@ body.contraste .btn-saiba-mais:hover {
 
 .btn-acessibilidade:hover,
 .btn-suporte-lateral:hover {
-  transform: translateY(-50%) scale(1.08);
+  transform: scale(1.08);
   filter: brightness(1.08);
 }
 
@@ -349,7 +347,7 @@ body.contraste .btn-saiba-mais:hover {
 }
 
 .btn-suporte-lateral::before {
-  content: "Suporte (WhatsApp)";
+  content: "Suporte";
 }
 
 .btn-acessibilidade:hover::before,
@@ -367,7 +365,7 @@ body.contraste .btn-saiba-mais:hover {
 }
 
 div[vw].enabled {
-  top: calc(50vh - 80px) !important;
+  top: calc(50vh - 86px) !important;
   right: 20px !important;
   z-index: 9999 !important;
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
@@ -392,13 +390,17 @@ div[vw].enabled [vw-access-button] {
     height: 40px;
   }
 
+  .btn-acessibilidade {
+    top: calc(50vh - 20px);
+  }
+
   .btn-suporte-lateral {
-    top: calc(50% + 50px);
+    top: calc(50vh + 34px);
   }
 
   div[vw].enabled {
     right: 12px !important;
-    top: calc(50vh - 74px) !important;
+    top: calc(50vh - 76px) !important;
   }
 
   .btn-acessibilidade::before,
@@ -1843,8 +1845,9 @@ body.contraste .card-amarelo {
   }
 }
 
-/* PAINEL DE ACESSIBILIDADE - COMEÇA ESCONDIDO */
-.painel-acessibilidade {
+/* PAINEL DE ACESSIBILIDADE E PAINEL DE SUPORTE - COMEÇAM ESCONDIDOS */
+.painel-acessibilidade,
+.painel-suporte {
   position: fixed;
   right: 76px;
   top: 50%;
@@ -1862,14 +1865,21 @@ body.contraste .card-amarelo {
   width: 226px;
 }
 
-.painel-acessibilidade b {
+.painel-suporte {
+  top: calc(50vh + 60px);
+}
+
+.painel-acessibilidade b,
+.painel-suporte b {
   text-align: center;
   margin-bottom: 4px;
   color: #082917;
   font-size: 15px;
 }
 
-.painel-acessibilidade button {
+.painel-acessibilidade button,
+.painel-suporte a,
+.painel-suporte button {
   padding: 11px 12px;
   border: 1px solid #d1fae5;
   background: #f0fdf4;
@@ -1880,16 +1890,21 @@ body.contraste .card-amarelo {
   text-align: left;
   color: #0f2417;
   width: 100%;
+  text-decoration: none;
+  display: block;
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 
-.painel-acessibilidade button:hover {
+.painel-acessibilidade button:hover,
+.painel-suporte a:hover,
+.painel-suporte button:hover {
   background: #dcfce7;
   border-color: #0e7a3a;
   transform: translateX(-2px);
 }
 
-.painel-acessibilidade button.fechar {
+.painel-acessibilidade button.fechar,
+.painel-suporte button.fechar {
   background: linear-gradient(135deg, #0e7a3a, #16a34a);
   color: #fff;
   border-color: transparent;
@@ -1898,13 +1913,15 @@ body.contraste .card-amarelo {
   margin-top: 2px;
 }
 
-.painel-acessibilidade button.fechar:hover {
+.painel-acessibilidade button.fechar:hover,
+.painel-suporte button.fechar:hover {
   background: #095e2c;
   transform: none;
 }
 
 /* QUANDO ABRE */
-.painel-acessibilidade.aberto {
+.painel-acessibilidade.aberto,
+.painel-suporte.aberto {
   display: flex;
   animation: painelEntrar 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -1934,7 +1951,8 @@ body.contraste header {
 
 /* NO CELULAR - PAINEL NÃO SOME DA TELA */
 @media (max-width: 600px) {
-  .painel-acessibilidade {
+  .painel-acessibilidade,
+  .painel-suporte {
     right: 15px;
     left: 15px;
     width: auto;

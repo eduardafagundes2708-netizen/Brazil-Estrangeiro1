@@ -100,36 +100,76 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 
-// ACESSIBILIDADE
+// ACESSIBILIDADE E SUPORTE
 document.addEventListener('DOMContentLoaded', function () {
   let tamanho = 16;
   const painel = document.getElementById('painel-acessibilidade');
   const btnAbrir = document.getElementById('btn-acessibilidade');
   const btnFechar = document.getElementById('btn-fechar');
+  const painelSuporte = document.getElementById('painel-suporte');
+  const btnSuporte = document.getElementById('btn-suporte');
+  const btnFecharSuporte = document.getElementById('btn-fechar-suporte');
 
-  // ABRIR / FECHAR PELO BOTÃO AZUL
-  btnAbrir.addEventListener('click', function (e) {
-    e.stopPropagation();
-    painel.classList.toggle('aberto');
-  });
-
-  // FECHAR
-  btnFechar.addEventListener('click', function () {
+  function fecharAcessibilidade() {
+    if (!painel) return;
     painel.classList.remove('aberto');
-  });
+    if (btnAbrir) btnAbrir.setAttribute('aria-expanded', 'false');
+  }
+
+  function fecharSuporte() {
+    if (!painelSuporte) return;
+    painelSuporte.classList.remove('aberto');
+    if (btnSuporte) btnSuporte.setAttribute('aria-expanded', 'false');
+  }
+
+  // ABRIR / FECHAR ACESSIBILIDADE
+  if (btnAbrir && painel) {
+    btnAbrir.addEventListener('click', function (e) {
+      e.stopPropagation();
+      fecharSuporte();
+      const aberto = painel.classList.toggle('aberto');
+      btnAbrir.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    });
+  }
+
+  if (btnFechar) {
+    btnFechar.addEventListener('click', fecharAcessibilidade);
+  }
+
+  // ABRIR / FECHAR SUPORTE
+  if (btnSuporte && painelSuporte) {
+    btnSuporte.addEventListener('click', function (e) {
+      e.stopPropagation();
+      fecharAcessibilidade();
+      const aberto = painelSuporte.classList.toggle('aberto');
+      btnSuporte.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    });
+  }
+
+  if (btnFecharSuporte) {
+    btnFecharSuporte.addEventListener('click', fecharSuporte);
+  }
 
   // FECHAR CLICANDO FORA
   document.addEventListener('click', function (e) {
-    if (painel.classList.contains('aberto') &&
+    if (painel && painel.classList.contains('aberto') &&
       !painel.contains(e.target) &&
-      e.target !== btnAbrir) {
-      painel.classList.remove('aberto');
+      !btnAbrir.contains(e.target)) {
+      fecharAcessibilidade();
+    }
+    if (painelSuporte && painelSuporte.classList.contains('aberto') &&
+      !painelSuporte.contains(e.target) &&
+      !btnSuporte.contains(e.target)) {
+      fecharSuporte();
     }
   });
 
   // FECHAR COM ESC
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') painel.classList.remove('aberto');
+    if (e.key === 'Escape') {
+      fecharAcessibilidade();
+      fecharSuporte();
+    }
   });
 
   // AUMENTAR
