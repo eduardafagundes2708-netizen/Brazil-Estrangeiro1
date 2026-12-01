@@ -176,10 +176,15 @@ a {
   display: flex;
 }
 
+#inicio,
+#o-que-fazemos,
 #danca,
 #acao-social,
-#oficinas {
-  scroll-margin-top: 80px;
+#oficinas,
+#feedback,
+#duvidas,
+#contato {
+  scroll-margin-top: 84px;
 }
 
 .header-acoes {
@@ -414,8 +419,14 @@ div[vw].enabled [vw-access-button] {
   display: flex;
   gap: 40px;
   align-items: center;
-  padding: 60px 5%;
+  padding: 48px 5%;
   background: linear-gradient(180deg, rgba(220, 252, 231, 0.72), rgba(254, 249, 195, 0.25));
+}
+
+@media (min-width: 901px) {
+  .hero {
+    min-height: calc(100vh - 78px);
+  }
 }
 
 .hero-texto {

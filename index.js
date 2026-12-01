@@ -88,6 +88,14 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  document.querySelectorAll('a[href="#inicio"]').forEach(function (linkInicio) {
+    linkInicio.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (menuMobile) menuMobile.classList.remove('mostrar');
+    });
+  });
+
   window.addEventListener('scroll', atualizarScrollUI, { passive: true });
   atualizarScrollUI();
 
