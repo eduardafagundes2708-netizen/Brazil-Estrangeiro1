@@ -413,28 +413,34 @@ document.addEventListener('DOMContentLoaded', function () {
   const btnAnterior = document.getElementById('modal-imagem-anterior');
   const btnProxima = document.getElementById('modal-imagem-proxima');
 
-  const imagensGaleria = Array.from(document.querySelectorAll('.hero-img img, .foto img'));
+  const imagensGaleria = Array.from(document.querySelectorAll('.foto img'));
+  let imagensAtivas = imagensGaleria;
   let indiceAtual = 0;
 
   function mostrarImagem(indice) {
-    if (!imagensGaleria.length) return;
-    indiceAtual = (indice + imagensGaleria.length) % imagensGaleria.length;
-    const img = imagensGaleria[indiceAtual];
+    if (!imagensAtivas.length) return;
+    indiceAtual = (indice + imagensAtivas.length) % imagensAtivas.length;
+    const img = imagensAtivas[indiceAtual];
     const figure = img.closest('figure');
     const figcaption = figure ? figure.querySelector('figcaption') : null;
     const texto = figcaption ? figcaption.textContent.trim() : (img.alt || '');
+    const unica = imagensAtivas.length <= 1;
 
     modalImg.src = img.src;
     modalImg.alt = img.alt || '';
     modalLegenda.textContent = texto;
     modalLegenda.style.display = texto ? 'block' : 'none';
+    if (btnAnterior) btnAnterior.style.display = unica ? 'none' : '';
+    if (btnProxima) btnProxima.style.display = unica ? 'none' : '';
     if (modalContador) {
-      modalContador.textContent = `${indiceAtual + 1} / ${imagensGaleria.length}`;
+      modalContador.style.display = unica ? 'none' : '';
+      modalContador.textContent = `${indiceAtual + 1} / ${imagensAtivas.length}`;
     }
   }
 
-  function abrirModal(img) {
-    const idx = imagensGaleria.indexOf(img);
+  function abrirModal(img, lista) {
+    imagensAtivas = lista && lista.length ? lista : [img];
+    const idx = imagensAtivas.indexOf(img);
     mostrarImagem(idx >= 0 ? idx : 0);
     modal.classList.add('aberto');
     document.body.style.overflow = 'hidden';
@@ -453,13 +459,13 @@ document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('.foto').forEach(function (foto) {
     foto.addEventListener('click', function () {
       const img = foto.querySelector('img');
-      if (img) abrirModal(img);
+      if (img) abrirModal(img, imagensGaleria);
     });
   });
 
   document.querySelectorAll('.hero-img img').forEach(function (img) {
     img.addEventListener('click', function () {
-      abrirModal(img);
+      abrirModal(img, [img]);
     });
   });
 
