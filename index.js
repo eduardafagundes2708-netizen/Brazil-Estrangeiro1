@@ -413,7 +413,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const btnAnterior = document.getElementById('modal-imagem-anterior');
   const btnProxima = document.getElementById('modal-imagem-proxima');
 
-  const imagensGaleria = Array.from(document.querySelectorAll('.foto img'));
+  const imagensGaleria = Array.from(document.querySelectorAll('.hero-img img, .foto img'));
   let indiceAtual = 0;
 
   function mostrarImagem(indice) {
@@ -454,6 +454,12 @@ document.addEventListener('DOMContentLoaded', function () {
     foto.addEventListener('click', function () {
       const img = foto.querySelector('img');
       if (img) abrirModal(img);
+    });
+  });
+
+  document.querySelectorAll('.hero-img img').forEach(function (img) {
+    img.addEventListener('click', function () {
+      abrirModal(img);
     });
   });
 
