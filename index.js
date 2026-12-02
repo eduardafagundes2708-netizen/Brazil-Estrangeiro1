@@ -413,8 +413,14 @@ document.addEventListener('DOMContentLoaded', function () {
   const btnAnterior = document.getElementById('modal-imagem-anterior');
   const btnProxima = document.getElementById('modal-imagem-proxima');
 
-  const imagensGaleria = Array.from(document.querySelectorAll('.hero-img img, .foto img'));
+  const imagensGaleria = Array.from(document.querySelectorAll('.hero-img img'));
   let indiceAtual = 0;
+
+  if (imagensGaleria.length <= 1) {
+    if (btnAnterior) btnAnterior.style.display = 'none';
+    if (btnProxima) btnProxima.style.display = 'none';
+    if (modalContador) modalContador.style.display = 'none';
+  }
 
   function mostrarImagem(indice) {
     if (!imagensGaleria.length) return;
@@ -449,13 +455,6 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }, 300);
   }
-
-  document.querySelectorAll('.foto').forEach(function (foto) {
-    foto.addEventListener('click', function () {
-      const img = foto.querySelector('img');
-      if (img) abrirModal(img);
-    });
-  });
 
   document.querySelectorAll('.hero-img img').forEach(function (img) {
     img.addEventListener('click', function () {
@@ -503,16 +502,6 @@ document.addEventListener('DOMContentLoaded', function () {
   const fotos = document.querySelectorAll('.foto');
   const reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const temHoverFino = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  fotos.forEach(function (foto) {
-    if (!foto.querySelector('.foto-badge')) {
-      const badge = document.createElement('span');
-      badge.className = 'foto-badge';
-      badge.setAttribute('aria-hidden', 'true');
-      badge.textContent = '⤢ Ampliar';
-      foto.appendChild(badge);
-    }
-  });
 
   if (reduzMovimento || !('IntersectionObserver' in window)) {
     fotos.forEach(function (foto) {
